@@ -25,7 +25,7 @@ Sets up the Ecumaster software **EMU PRO** together with the **ECUMASTER USB2CAN
 | Wine | Result |
 |---|---|
 | 9.0 (Ubuntu/Mint package) | works |
-| 11.0 (WineHQ `wine-stable`) | setup and adapter initialization work; communication with an ECU not tested yet |
+| 11.0 (WineHQ `wine-stable`) | works |
 
 The DLL patch is still required with Wine 11.0 (`GET_VER_ERR` without it).
 The script uses whichever `wine` comes first in `PATH`; if Wine is missing, it installs the distribution's version.

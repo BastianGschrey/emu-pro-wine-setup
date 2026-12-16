@@ -25,7 +25,7 @@ Richtet die Ecumaster-Software **EMU PRO** samt **ECUMASTER USB2CAN**-Adapter un
 | Wine | Ergebnis |
 |---|---|
 | 9.0 (Ubuntu-/Mint-Paket) | funktioniert |
-| 11.0 (WineHQ `wine-stable`) | Einrichtung und Adapter-Initialisierung funktionieren; Kommunikation mit einem Steuergerät noch nicht getestet |
+| 11.0 (WineHQ `wine-stable`) | funktioniert |
 
 Der DLL-Patch ist auch mit Wine 11.0 nötig (ohne ihn `GET_VER_ERR`).
 Das Skript nimmt das `wine`, das im `PATH` zuerst kommt; fehlt Wine, installiert es die Version der Distribution.
