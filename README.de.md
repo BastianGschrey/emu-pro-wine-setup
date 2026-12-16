@@ -10,7 +10,7 @@ Richtet die Ecumaster-Software **EMU PRO** samt **ECUMASTER USB2CAN**-Adapter un
 2. Fügt den Benutzer der Gruppe `dialout` hinzu (Zugriff auf `/dev/ttyACM*`)
 3. Legt das Wine-Prefix an
 4. Führt den EMU-PRO-Installer aus
-5. Patcht `EUSB2CAN.dll` (serielle Read-Timeouts – sonst hängt Wine 9 beim Lesen, Fehler `GET_VER_ERR`).
+5. Patcht `EUSB2CAN.dll` (serielle Read-Timeouts – sonst hängt Wine beim Lesen, Fehler `GET_VER_ERR`).
    Das Original wird als `EUSB2CAN.dll.orig` gesichert.
 6. Trägt den Adapter in die Wine-Registry ein (Geräteeintrag + COM-Port-Zuordnung)
 
@@ -19,6 +19,19 @@ Richtet die Ecumaster-Software **EMU PRO** samt **ECUMASTER USB2CAN**-Adapter un
 - Linux mit `python3`
 - EMU-PRO-Installer (`EMU_PRO_Setup_xxx.exe`) von der Ecumaster-Website – **nicht** in diesem Repo enthalten
 - USB2CAN-Adapter (USB-ID `0483:5740`)
+
+## Getestete Wine-Versionen
+
+| Wine | Ergebnis |
+|---|---|
+| 9.0 (Ubuntu-/Mint-Paket) | funktioniert |
+| 11.0 (WineHQ `wine-stable`) | Einrichtung und Adapter-Initialisierung funktionieren; Kommunikation mit einem Steuergerät noch nicht getestet |
+
+Der DLL-Patch ist auch mit Wine 11.0 nötig (ohne ihn `GET_VER_ERR`).
+Das Skript nimmt das `wine`, das im `PATH` zuerst kommt; fehlt Wine, installiert es die Version der Distribution.
+
+EMU PRO zeichnet seine Fenster ständig neu und verursacht deshalb auch im Leerlauf spürbare CPU-Last.
+In einem Vergleich mit geöffnetem Projekt brauchte Wine 11.0 rund ein Drittel weniger CPU als 9.0 (etwa 70 % statt 104 % eines Kerns).
 
 ## Benutzung
 

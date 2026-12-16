@@ -7,7 +7,7 @@
 #    2. Add user to group "dialout" (access to /dev/ttyACM*)
 #    3. Create Wine prefix
 #    4. Install EMU PRO (installer EXE)
-#    5. Patch EUSB2CAN.dll (serial read timeouts, otherwise Wine 9 hangs on read)
+#    5. Patch EUSB2CAN.dll (serial read timeouts, otherwise Wine 9-11 hangs on read)
 #    6. Register USB2CAN adapter in the Wine registry (fake device entry + COM port)
 #
 #  Usage:
@@ -144,7 +144,7 @@ install_emu_pro() {
 # 5. Patch EUSB2CAN.dll
 #    Original:  SetCommTimeouts(ReadInterval=MAXDWORD, ReadMult=MAXDWORD, ReadConst=100)
 #    Patched:   SetCommTimeouts(ReadInterval=MAXDWORD, ReadMult=0,        ReadConst=0)
-#    With the original combination Wine 9 completes ReadFileEx() only once the
+#    With the original combination Wine (tested: 9.0, 11.0) completes ReadFileEx() only once the
 #    buffer is full -> adapter version query times out (GET_VER_ERR).
 # -----------------------------------------------------------------------------
 patch_dll() {
